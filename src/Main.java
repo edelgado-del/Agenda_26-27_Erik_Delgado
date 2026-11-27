@@ -31,6 +31,9 @@ public class Main {
                     System.out.println("Has elejido salir");
                     break;
             }
+            if (opcion == 5){
+                break;
+            }
         }
     }
 }
