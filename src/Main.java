@@ -7,6 +7,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         sc.useLocale(Locale.ENGLISH);
 
+
         int[] ids = new int[100];
         String[] nombres = new String[100];
         int totalContactos = 0;
@@ -37,6 +38,21 @@ public class Main {
                     break;
                 case 2:
                     System.out.println("Has elejido buscar contacto");
+                    System.out.print("Introduce el ID a buscar: ");
+                    int idBuscar = sc.nextInt();
+                    sc.nextLine();
+                    boolean encontrado = false;
+
+                    for (int i = 0; i < totalContactos; i++) {
+                        if (ids[i] == idBuscar) {
+                            System.out.println("ID: " + ids[i] + " | Nombre: " + nombres[i]);
+                            encontrado = true;
+                            break;
+                        }
+                    }
+                    if (!encontrado) {
+                        System.out.println("No existe ningún contacto con ese ID.");
+                    }
                     break;
                 case 3:
                     System.out.println("Has elejido editar contacto");
