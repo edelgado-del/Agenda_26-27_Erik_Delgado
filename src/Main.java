@@ -7,6 +7,11 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         sc.useLocale(Locale.ENGLISH);
 
+        int[] ids = new int[100];
+        String[] nombres = new String[100];
+        int totalContactos = 0;
+        int siguienteId = 1;
+
         while (true){
             System.out.println("1. Crear nuevo contacto");
             System.out.println("2. Buscar contacto existente");
@@ -17,6 +22,18 @@ public class Main {
             switch(opcion){
                 case 1:
                     System.out.println("Has elejido crear contacto");
+
+                    System.out.println("Introduce el nombre: ");
+                    sc.nextLine();
+                    String nombre = sc.nextLine();
+
+                    ids[totalContactos] = siguienteId;
+                    nombres[totalContactos] = nombre;
+
+                    System.out.println("Contacto guardado -> ID: " + siguienteId + " | Nombre: " + nombre);
+
+                    totalContactos++;
+                    siguienteId++;
                     break;
                 case 2:
                     System.out.println("Has elejido buscar contacto");
